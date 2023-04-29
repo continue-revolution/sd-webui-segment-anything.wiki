@@ -71,3 +71,33 @@ grid.show()
 ```
 The output should be very similar to the [demo](https://github.com/continue-revolution/sd-webui-segment-anything#demo)
 
+## POST `/sam/dino-predict`
+You can get GroundingDINO bounding boxes with this API. The meaning of each parameters are the same as [`/sam/sam-predict`](#post-samsam-predict).
+
+Parameters:
+- `input_image: str`
+- `dino_model_name: str = "GroundingDINO_SwinT_OGC (694MB)"`
+- `text_prompt: str`
+- `box_threshold: float = 0.3`
+
+Returns:
+- `msg`
+- `image_with_box`: base64 image string with bounding boxes. Each bounding boxes are associated with an index on the left-top corner of the box.
+
+Example:
+```python
+url = "http://localhost:7861/sam/dino-predict"
+payload = {
+    "dino_model_name": "GroundingDINO_SwinT_OGC (694MB)",
+    "input_image": filename_to_base64(img_filename).decode(),
+    "text_prompt": "the girl with red hair",
+}
+response = requests.post(url, json=payload)
+reply = response.json()
+print(reply["msg"])
+
+grid = Image.new('RGBA', (512, 512))
+paste([reply["image_with_box"]], 0)
+grid.show()
+```
+
