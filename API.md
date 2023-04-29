@@ -101,3 +101,25 @@ paste([reply["image_with_box"]], 0)
 grid.show()
 ```
 
+## POST `/sam/dilate-mask`
+You can use this API to expand the mask created by SAM.
+
+Parameters:
+- `input_image: str`
+- `mask: str`
+- `dilate_amount: int = 10`: Mask expansion amount from 0 to 100.
+
+Example:
+```python
+url = "http://localhost:7861/sam/dilate-mask"
+payload = {
+    "input_image": filename_to_base64(img_filename).decode(),
+    "mask": reply["mask"],
+}
+response = requests.post(url, json=payload)
+reply = response.json()
+
+grid = Image.new('RGBA', (3 * 512, 512))
+paste([reply["blended_image"], reply["mask"], reply["masked_image"]], 0)
+grid.show()
+```
