@@ -17,7 +17,7 @@ If this extension is working, you should get `Success!`
 You can use this API to get masks from SAM.
 
 Parameters:
-- sam_model_name: str = "sam_vit_h_4b8939.pth" # SAM model name. You should manually download models before using them. Please do not change model name. See [here](https://github.com/continue-revolution/sd-webui-segment-anything#install) for how to pick the model you want. Optional parameter with default assignment.
+- `sam_model_name: str = "sam_vit_h_4b8939.pth"` # SAM model name. You should manually download models before using them. Please do not change model name. See [here](https://github.com/continue-revolution/sd-webui-segment-anything#install) for how to pick the model you want. Optional parameter with default assignment.
 - `input_image: str` # [Required] base64 image in string format.
 - `sam_positive_points: List[List[float]] = []` # [Optional] Positive point prompts in N * 2 python list.
 - `sam_negative_points: List[List[float]] = []` # [Optional] Negative point prompts in N * 2 python list.
