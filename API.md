@@ -33,7 +33,7 @@ One of point prompts and GroundingDINO text prompts must be provided to generate
 Returns:
 - `msg` Message of the execution information. May contain some common error messages.
 - `blended_images` List of 3 base64 images with masks and bounding boxes.
-- `masks` List of 3 base64 masks generated from SAM
+- `masks` List of 3 base64 masks generated from SAM.
 - `masked_images` List of 3 base64 masked images. Unmasked region will become transparent.
 
 Example:
@@ -111,7 +111,7 @@ Parameters:
 
 Returns:
 - `blended_image` base64 image with masks and bounding boxes.
-- `masks` base64 mask generated from SAM
+- `masks` base64 mask generated from SAM.
 - `masked_images` base64 masked image. Unmasked region will become transparent.
 
 Example:
