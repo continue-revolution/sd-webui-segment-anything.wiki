@@ -72,13 +72,13 @@ grid.show()
 The output should be very similar to the [demo](https://github.com/continue-revolution/sd-webui-segment-anything#demo)
 
 ## POST `/sam/dino-predict`
-You can get GroundingDINO bounding boxes with this API. The meaning of each parameters are the same as [`/sam/sam-predict`](#post-samsam-predict).
+You can get GroundingDINO bounding boxes with this API.
 
 Parameters:
-- `input_image: str`
-- `dino_model_name: str = "GroundingDINO_SwinT_OGC (694MB)"`
-- `text_prompt: str`
-- `box_threshold: float = 0.3`
+- `input_image: str` [Required] base64 image in string format.
+- `dino_model_name: str = "GroundingDINO_SwinT_OGC (694MB)"` [Optional] Choose one of "GroundingDINO_SwinT_OGC (694MB)" and "GroundingDINO_SwinB (938MB)" as your desired GroundingDINO model.
+- `text_prompt: str` [Required] Text prompt for GroundingDINO to generate bounding boxes. Separate different categories with `.`
+- `box_threshold: float = 0.3` [Optional] Threshold for selecting bounding boxes. Do not use a very high value, otherwise you may get no box.
 
 Returns:
 - `msg` Message of the execution information. May contain some common error messages.
