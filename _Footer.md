@@ -1,1 +1,1 @@
-Written by continue-revolution on `2023/04/29`. Click [here](https://github.com/continue-revolution/sd-webui-segment-anything) to go back to the main page of this extension.
+Written by [continue-revolution](https://github.com/continue-revolution) on `2023/04/29`. Click [here](https://github.com/continue-revolution/sd-webui-segment-anything) to go back to the main page of this extension.
