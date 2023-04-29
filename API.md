@@ -34,7 +34,7 @@ Returns:
 - `msg` # Message of the execution information. May contain some common error messages.
 - `blended_images` # List of 3 base64 images with masks and bounding boxes.
 - `masks` # List of 3 base64 masks generated from SAM
-- `masked_images` # List of 4 base64 masked images. Unmasked region will become transparent.
+- `masked_images` # List of 3 base64 masked images. Unmasked region will become transparent.
 
 Example:
 ```python
@@ -105,9 +105,14 @@ grid.show()
 You can use this API to expand the mask created by SAM.
 
 Parameters:
-- `input_image: str`
-- `mask: str`
-- `dilate_amount: int = 10`: Mask expansion amount from 0 to 100.
+- `input_image: str` # [Required] base64 image in string format.
+- `mask: str` # [Required] base64 mask image in string format.
+- `dilate_amount: int = 10` # [Optional] Mask expansion amount from 0 to 100.
+
+Returns:
+- `blended_image` # base64 image with masks and bounding boxes.
+- `masks` # base64 mask generated from SAM
+- `masked_images` # base64 masked image. Unmasked region will become transparent.
 
 Example:
 ```python
