@@ -25,7 +25,7 @@ Parameters:
 - `dino_model_name: Optional[str] = "GroundingDINO_SwinT_OGC (694MB)"` [Optional] Choose one of "GroundingDINO_SwinT_OGC (694MB)" and "GroundingDINO_SwinB (938MB)" as your desired GroundingDINO model.
 - `dino_text_prompt: Optional[str] = None` [Optional] Text prompt for GroundingDINO to generate bounding boxes. Separate different categories with `.`
 - `dino_box_threshold: Optional[float] = 0.3` [Optional] Threshold for selecting bounding boxes. Do not use a very high value, otherwise you may get no box.
-- `dino_preview_checkbox: bool = False` [Optional] Whether to preview checkbox. You can enable preview to select boxes you want if you have accessed API `[dino-predict](#post-samdino-predict)`
+- `dino_preview_checkbox: bool = False` [Optional] Whether to preview checkbox. You can enable preview to select boxes you want if you have accessed API [dino-predict](#post-samdino-predict)
 - `dino_preview_boxes_selection: Optional[List[int]] = None` [Optional] Choose the boxes you want. Index start from 0.
 
 One of point prompts and GroundingDINO text prompts must be provided to generate masks.
