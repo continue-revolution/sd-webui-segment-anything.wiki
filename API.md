@@ -128,3 +128,58 @@ grid = Image.new('RGBA', (3 * 512, 512))
 paste([reply["blended_image"], reply["mask"], reply["masked_image"]], 0)
 grid.show()
 ```
+
+## POST `/sam/controlnet-seg`
+You can use this API to generate semantic segmentation enhanced by SAM.
+
+Parameters:
+- `Payload`
+    - `sam_model_name: str = "sam_vit_h_4b8939.pth"` [Optional] SAM model name.
+    - `input_image: str` [Required] base64 image in string format.
+    - `processor: str = "seg_ofade20k"` [Optional] preprocessor for semantic segmentation, choose from one of "seg_ufade20k" (uniformer trained on ade20k, preformance really bad, can be greatly enhanced by SAM), "seg_ofade20k" (oneformer trained on ade20k, performance far better than uniformer, can be slightly improved by SAM), "seg_ofcoco" (oneformer trained on coco, similar to seg_ofade20k), "random" (for EditAnything)
+    - `processor_res: int = 512` [Optional] preprocessor resolution, range in (64, 2048].
+    - `pixel_perfect: bool = False` [Optional] whether to enable pixel perfect. If enabled, `target_W` and `target_H` will be required, and the processor resolution will be overrided by the optimal value.
+    - `resize_mode: Optional[int] = 1` [Optional] resize mode from the original shape to target shape, only effective when `pixel_perfect` is enabled. 0: just resize, 1: crop and resize, 2: resize and fill
+    - `target_W: Optional[int] = None` [Optional, Required if pixel_perfect is True] target width if the segmentation will be used to generate a new image.
+    - `target_H: Optional[int] = None` [Optional, Required if pixel_perfect is True] target height if the segmentation will be used to generate a new image.
+- `autosam_conf` The meaning of each tunnable parameters are omitted. See [here](https://github.com/facebookresearch/segment-anything/blob/main/segment_anything/automatic_mask_generator.py#L35-L96) for explanation.
+    - `points_per_side: Optional[int] = 32`
+    - `points_per_batch: int = 64`
+    - `pred_iou_thresh: float = 0.88`
+    - `stability_score_thresh: float = 0.95`
+    - `stability_score_offset: float = 1.0`
+    - `box_nms_thresh: float = 0.7`
+    - `crop_n_layers: int = 0`
+    - `crop_nms_thresh: float = 0.7`
+    - `crop_overlap_ratio: float = 512 / 1500`
+    - `crop_n_points_downscale_factor: int = 1`
+    - `min_mask_region_area: int = 0`
+
+Returns if the preprocessor is not random:
+- `msg` Message of the execution information. May contain some common error messages.
+- `sem_presam` Semantic segmentation before SAM is applied.
+- `sem_postsam` Semantic segmentation after SAM is applied.
+- `blended_presam` Input image covered by the semantic segmentation before SAM is applied.
+- `blended_postsam` Input image covered by the semantic segmentation after SAM is applied.
+
+Returns if the preprocessor is random:
+- `msg` Message of the execution information. May contain some common error messages.
+- `blended_image` Input image covered by segmentation covered by random color for each region.
+- `random_seg` Segmentation with random color applied for each region.
+- `edit_anything_control` Control image for EditAnything ControlNet.
+
+Example:
+```python
+url = "http://localhost:7861/sam/controlnet-seg"
+payload = {
+    "input_image": filename_to_base64(img_filename).decode(),
+}
+response = requests.post(url, json={"payload": payload, "autosam_conf": {}})
+reply = response.json()
+print(reply["msg"])
+
+grid = Image.new('RGBA', (2 * 512, 2 * 512))
+paste([reply["blended_presam"], reply["blended_postsam"]], 0)
+paste([reply["sem_presam"], reply["sem_postsam"]], 1)
+grid.show()
+```
