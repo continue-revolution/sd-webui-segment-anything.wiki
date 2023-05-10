@@ -13,6 +13,22 @@ print(reply["msg"])
 ```
 If this extension is working, you should get `Success!`
 
+## GET `/sam/sam-model`
+You can use this API to get the currently available SAM models.
+
+Example:
+```python
+import requests
+url = "http://localhost:7861/sam/sam-model"
+response = requests.get(url)
+reply = response.json()
+print(reply)
+# Example Output:
+# ["sam_vit_b_01ec64.pth", "sam_vit_h_4b8939.pth", "sam_vit_l_0b3195.pth"]
+```
+
+You will receive a list of SAM models that are available, which you can then utilize to set the `sam_model_name` parameter for the predict API.
+
 ## POST `/sam/sam-predict`
 You can use this API to get masks from SAM.
 
